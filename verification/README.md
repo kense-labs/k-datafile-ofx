@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `50f8a29fe5c4ea579cde6fe654a59e59abee2699`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `87594cf5752adb01be8bcd4eeaff47548787824e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为OFX 银行账户流水交换解析器，校验 <OFX>...</OFX> 信封、提取 <TRNAMT> 交易金额并汇总净流水与笔数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
 - 输入边界为完整对账单、截断闭合标签与畸形交易金额共 16 组 OFX 流水验证。
-- 契约文件 SHA-256 为 `ff6f34c92f92710b52840f6c8e1fddaca293e89715356b8a44e78a9435fda565`。
+- 契约文件 SHA-256 为 `754c79066db9e65edf6b474e2dc71b62f74a5704eb8ced37915f5f0e8a4615aa`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_ofx(doc, 0, "</OFX>") < 0 {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if datafile_ofx_core::find_ofx(doc, 0, "</OFX>") < 0 {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
