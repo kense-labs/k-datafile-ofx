@@ -1,6 +1,6 @@
 package {
     name = "datafile_ofx"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1940 K 账户流水交换 (行业与生态 / 专业数据交换)"

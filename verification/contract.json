@@ -2,7 +2,7 @@
   "scope": "OFX 银行账户流水交换解析器，校验 <OFX>...</OFX> 信封、提取 <TRNAMT> 交易金额并汇总净流水与笔数。",
   "domain": "完整对账单、截断闭合标签与畸形交易金额共 16 组 OFX 流水验证。",
   "mutant": [
-    "    if core::find_ofx(doc, 0, \"</OFX>\") < 0 {",
+    "    if datafile_ofx_core::find_ofx(doc, 0, \"</OFX>\") < 0 {",
     "    if false {"
   ]
 }

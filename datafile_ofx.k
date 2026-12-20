@@ -1,7 +1,7 @@
 namespace datafile_ofx;
 
 import std;
-import .internal.core;
+import .internal.datafile_ofx_core;
 
 struct OfxStatement {
     ok:         bool = false,
@@ -18,19 +18,19 @@ fn ofx_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_statement(doc: const u8[:]) -> OfxStatement {
-    if core::find_ofx(doc, 0, "<OFX>") < 0 {
+    if datafile_ofx_core::find_ofx(doc, 0, "<OFX>") < 0 {
         return OfxStatement { ok: false, rc: 1, .. };
     }
-    if core::find_ofx(doc, 0, "</OFX>") < 0 {
+    if datafile_ofx_core::find_ofx(doc, 0, "</OFX>") < 0 {
         return OfxStatement { ok: false, rc: 1, .. };
     }
     var pos: i64 = 0;
     var cnt: i64 = 0;
     var net: i64 = 0;
     while pos < doc.len {
-        let hit = core::find_ofx(doc, pos, "<TRNAMT>");
+        let hit = datafile_ofx_core::find_ofx(doc, pos, "<TRNAMT>");
         if hit < 0 { break; }
-        let v, ok = core::parse_amt(doc, hit + 8);
+        let v, ok = datafile_ofx_core::parse_amt(doc, hit + 8);
         if !ok { return OfxStatement { ok: false, rc: 2, tx_count: cnt, net_amount: net }; }
         net += v;
         cnt += 1;

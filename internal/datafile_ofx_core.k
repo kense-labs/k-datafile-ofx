@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_ofx_core;
 
 import std;
 
