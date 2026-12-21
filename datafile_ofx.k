@@ -10,14 +10,14 @@ struct OfxStatement {
     net_amount: i64  = 0,
 }
 
-fn ofx_diagnostic(rc: i64) -> const u8[:] {
+inline fn ofx_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_ofx_open_or_close_tag"; }
     if rc == 2 { return "malformed_trnamt_value"; }
     return "empty_ofx_statement";
 }
 
-fn read_statement(doc: const u8[:]) -> OfxStatement {
+inline fn read_statement(doc: const u8[:]) -> OfxStatement {
     if datafile_ofx_core::find_ofx(doc, 0, "<OFX>") < 0 {
         return OfxStatement { ok: false, rc: 1, .. };
     }
